@@ -1,0 +1,40 @@
+# CLAUDE.local.md
+
+Personal overrides and additions. This file is yours — upgrades won't touch it.
+
+Put anything here that's specific to your setup and shouldn't be overwritten
+when you pull new skills, agents, or rules from upstream.
+
+## My MCP Servers
+
+<!-- List your connected MCP services and any gotchas -->
+
+## My Code Projects
+
+<!-- Map your projects to code locations -->
+<!-- Example:
+| Project | Code Location | Domain |
+|---------|---------------|--------|
+| My App  | ~/Sites/myapp | myapp.com |
+-->
+
+## My Conventions
+
+<!-- Personal rules Claude should follow -->
+<!-- Example:
+- Always use UK English
+- Date format: DD/MM/YYYY
+- Commit messages in conventional commits format
+-->
+
+## My Contacts
+
+<!-- Key contacts for email drafting and meeting prep -->
+<!-- Example:
+- **Sarah Chen** — VP Product at NovaTech, retainer client
+- **James Park** — CTO at Ridgeline, project client
+-->
+
+## Notes
+
+<!-- Anything else Claude should know about your specific setup -->

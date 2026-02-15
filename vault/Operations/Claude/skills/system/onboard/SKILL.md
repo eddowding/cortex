@@ -110,7 +110,15 @@ For each client mentioned, create `Clients/{Name}/README.md` with:
 
 Ask before creating these: "Want me to set up project folders for {list}?"
 
-### Step 7: Next Steps
+### Step 7: Clean Up First Run
+
+If the file `FIRST_RUN` exists in the vault root, delete it — the user has completed onboarding and shouldn't see the welcome message again:
+
+```bash
+rm -f "$VAULT_PATH/FIRST_RUN"  # or vault/FIRST_RUN relative to project root
+```
+
+### Step 8: Next Steps
 
 ```
 You're all set! Your command center is populated. Here's what to try:

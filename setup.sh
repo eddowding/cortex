@@ -399,7 +399,7 @@ phase_symlinks() {
 
   # Backup existing items
   info "Backing up existing Claude Code configuration..."
-  for item in commands agents skills rules CLAUDE.md; do
+  for item in commands agents skills rules CLAUDE.md settings.json; do
     if [[ -e "$claude_dir/$item" ]] || [[ -L "$claude_dir/$item" ]]; then
       local backup_name="${item}.backup.$(date +%s)"
       mv "$claude_dir/$item" "$claude_dir/$backup_name"
@@ -425,12 +425,34 @@ phase_symlinks() {
     success "  CLAUDE.md -> vault/Operations/Claude/CLAUDE.md"
   fi
 
+  # settings.json (copy, not symlink — user may customise)
+  if [[ -f "$VAULT_DIR/Operations/Claude/settings.json" ]]; then
+    cp "$VAULT_DIR/Operations/Claude/settings.json" "$claude_dir/settings.json"
+    success "  settings.json copied to ~/.claude/"
+  fi
+
+  # CLAUDE.local.md — upgrade-safe personal overrides
+  if [[ ! -f "$claude_dir/CLAUDE.local.md" ]]; then
+    if [[ -f "$VAULT_DIR/Operations/Claude/CLAUDE.local.md.template" ]]; then
+      cp "$VAULT_DIR/Operations/Claude/CLAUDE.local.md.template" "$claude_dir/CLAUDE.local.md"
+      success "  CLAUDE.local.md created (your personal overrides — upgrades won't touch it)"
+    fi
+  else
+    info "  CLAUDE.local.md already exists — skipping (your customisations are safe)"
+  fi
+
   # Rules (tech tier only)
   if [[ "$TIER" == "tech" ]]; then
     if [[ -d "$VAULT_DIR/Operations/Claude/rules" ]]; then
       ln -s "$VAULT_DIR/Operations/Claude/rules" "$claude_dir/rules"
       success "  rules -> vault/Operations/Claude/rules"
     fi
+  fi
+
+  # Make hooks executable
+  if [[ -d "$VAULT_DIR/Operations/Claude/hooks" ]]; then
+    chmod +x "$VAULT_DIR/Operations/Claude/hooks/"*.sh 2>/dev/null
+    success "  hooks made executable"
   fi
 
   # Create per-skill command symlinks
@@ -618,6 +640,11 @@ phase_summary() {
   echo "  Agents:        ${AGENTS_LINKED}"
   if [[ "$TIER" == "tech" ]]; then
     echo "  Rules:         ${RULES_LINKED}"
+  fi
+  echo "  Hooks:         session-init, auto-commit, skill-discovery"
+  echo "  Settings:      ~/.claude/settings.json"
+  if [[ -f "$HOME/.claude/CLAUDE.local.md" ]]; then
+    echo "  Local config:  ~/.claude/CLAUDE.local.md (your overrides)"
   fi
 
   if [[ -n "$missing_plugins" ]]; then

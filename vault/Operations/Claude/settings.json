@@ -1,0 +1,71 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git:*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)",
+      "Bash(date:*)",
+      "Bash(wc:*)",
+      "Bash(find:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(chmod:*)",
+      "Read(*)",
+      "Write(vault/Cockpit/**)",
+      "Write(vault/Projects/**)",
+      "Write(vault/Clients/**)",
+      "Write(vault/Journal/**)",
+      "Write(vault/Knowledge/**)",
+      "Write(vault/Personal/**)",
+      "Write(vault/Inbox/**)",
+      "Write(vault/Archive/**)",
+      "Edit(vault/Cockpit/**)",
+      "Edit(vault/Projects/**)",
+      "Edit(vault/Clients/**)",
+      "Edit(vault/Journal/**)",
+      "Edit(vault/Knowledge/**)"
+    ],
+    "deny": [
+      "Write(.git/**)",
+      "Bash(rm -rf:*)"
+    ]
+  },
+  "env": {
+    "VAULT_PATH": "${cwd}/vault",
+    "GIT_AUTO_COMMIT": "false"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "vault/Operations/Claude/hooks/session-init.sh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "vault/Operations/Claude/hooks/skill-discovery.sh \"$USER_PROMPT\"",
+            "timeout": 5000
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "vault/Operations/Claude/hooks/auto-commit.sh \"$TOOL_INPUT_FILE_PATH\""
+          }
+        ]
+      }
+    ]
+  }
+}
