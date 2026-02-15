@@ -1,0 +1,74 @@
+{
+  "placeholders": {
+    "USER_NAME": {
+      "description": "Your full name",
+      "example": "Alex Chen",
+      "required": true,
+      "prompt": "What's your full name?"
+    },
+    "USER_EMAIL": {
+      "description": "Your primary email address",
+      "example": "alex@example.com",
+      "required": true,
+      "prompt": "What's your primary email?"
+    },
+    "USER_LOCATION": {
+      "description": "Your city and country",
+      "example": "London, UK",
+      "required": true,
+      "prompt": "Where are you based? (city, country)"
+    },
+    "USER_TIMEZONE": {
+      "description": "Your timezone (IANA format)",
+      "example": "Europe/London",
+      "required": true,
+      "prompt": "What's your timezone? (e.g., America/New_York, Europe/London)"
+    },
+    "USER_ROLE": {
+      "description": "Your professional role/title",
+      "example": "Product consultant, startup founder",
+      "required": true,
+      "prompt": "What's your role? (e.g., founder, consultant, engineer)"
+    },
+    "USER_LANGUAGE": {
+      "description": "Preferred language variant",
+      "example": "UK English",
+      "required": false,
+      "default": "English",
+      "prompt": "Language preference? (e.g., UK English, US English)"
+    },
+    "SYSTEM_NAME": {
+      "description": "Name for your AI chief of staff system",
+      "example": "Cortex",
+      "required": false,
+      "default": "Cortex",
+      "prompt": "Name for your system? (default: Cortex)"
+    },
+    "VAULT_PATH": {
+      "description": "Absolute path to this vault",
+      "example": "/Users/alex/cortex",
+      "required": true,
+      "computed": true
+    },
+    "TASK_MANAGER": {
+      "description": "Your task management tool",
+      "example": "TickTick",
+      "required": false,
+      "default": "TickTick",
+      "prompt": "Task manager? (e.g., TickTick, Todoist, Things)"
+    },
+    "TASK_TAG": {
+      "description": "Tag for AI-executable tasks",
+      "example": "cortex",
+      "required": false,
+      "default": "cortex",
+      "prompt": "Tag for AI-executable tasks? (default: cortex)"
+    },
+    "SETUP_DATE": {
+      "description": "Date of initial setup",
+      "example": "2026-02-15",
+      "required": true,
+      "computed": true
+    }
+  }
+}

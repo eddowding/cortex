@@ -1,0 +1,67 @@
+{
+  "tiers": {
+    "consultant": {
+      "name": "Consultant",
+      "description": "Operations, meetings, email triage, project management, strategic thinking",
+      "skill_categories": [
+        "thinking",
+        "documentation",
+        "memory",
+        "research",
+        "system",
+        "operations",
+        "meetings",
+        "personal",
+        "tasks"
+      ],
+      "agents": [
+        "chief-of-staff",
+        "pm"
+      ],
+      "rules": [],
+      "community_skills": false
+    },
+    "tech": {
+      "name": "Tech",
+      "description": "Everything in Consultant plus coding workflows, dev agents, and engineering rules",
+      "skill_categories": [
+        "thinking",
+        "documentation",
+        "memory",
+        "research",
+        "system",
+        "operations",
+        "meetings",
+        "personal",
+        "tasks",
+        "coding"
+      ],
+      "agents": [
+        "chief-of-staff",
+        "pm",
+        "fullstack",
+        "frontend",
+        "backend",
+        "supabase-backend",
+        "architect",
+        "reviewer",
+        "debugger",
+        "unittest",
+        "qa-devops-engineer",
+        "playwright-automation-engineer",
+        "pr-tester",
+        "llmbrains"
+      ],
+      "rules": [
+        "typescript",
+        "react",
+        "nextjs",
+        "vercel",
+        "supabase",
+        "debugging",
+        "ai-first"
+      ],
+      "community_skills": true
+    }
+  }
+}

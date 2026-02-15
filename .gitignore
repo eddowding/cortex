@@ -1,0 +1,41 @@
+# Secrets
+.env
+.env.*
+~/.secrets/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Obsidian
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/graph.json
+.obsidian/cache/
+.obsidian/plugins/*/data.json
+
+# Node
+node_modules/
+.npm
+
+# Editors
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Build artifacts
+dist/
+.next/
+out/
+
+# Personal content (populated by user, not tracked)
+vault/Cockpit/memory/topics/*.md
+!vault/Cockpit/memory/topics/.gitkeep
+vault/Journal/*.md
+vault/Personal/**/*.md
+!vault/Personal/.gitkeep
+
+# Session-specific
+vault/Cockpit/Session-Log.md
