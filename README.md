@@ -8,7 +8,7 @@ Cortex turns Claude Code into a proactive chief of staff — not just a code ass
 
 ## What You Get
 
-- **43 skills** across thinking, operations, coding, meetings, research, and more
+- **44 skills** across thinking, operations, coding, meetings, research, and more
 - **14 specialized agents** (chief-of-staff, architect, fullstack, debugger, reviewer...)
 - **7 coding rules** auto-loaded by file type (TypeScript, React, Next.js, Supabase...)
 - **Cockpit system** — daily briefings, weekly sprints, decision tracking
@@ -50,9 +50,13 @@ cd ~/cortex
 # 3. Open in Obsidian
 # (setup.sh will prompt you)
 
-# 4. Try it
+# 4. Set up your command center
 claude
-# Then type: /briefing
+# Then type: /onboard
+# (5-minute guided interview — populates your context)
+
+# 5. Start using it
+# /briefing — daily focus update
 ```
 
 The setup wizard walks you through:
@@ -97,7 +101,7 @@ Every skill is a `/command` in Claude Code:
 | `/consult` | Expert consultation — asks until ready, then executes |
 | `/web-researcher` | Parallel web searches with synthesis |
 
-See the full [Table of Contents](vault/Operations/Claude/TABLE-OF-CONTENTS.md) for all 43 skills.
+See the full [Table of Contents](vault/Operations/Claude/TABLE-OF-CONTENTS.md) for all 44 skills.
 
 ### Two-Tier Memory
 

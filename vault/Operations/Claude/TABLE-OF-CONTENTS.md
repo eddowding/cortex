@@ -92,6 +92,7 @@ Executable instructions organized by category. Each skill has a `SKILL.md` with 
 
 | Skill | Description |
 |-------|-------------|
+| [onboard](skills/system/onboard/SKILL.md) | Guided interview to populate Chief-of-Staff.md |
 | [chief-of-staff](skills/system/chief-of-staff/SKILL.md) | Core system instructions and persona |
 | [list-extensions](skills/system/list-extensions/SKILL.md) | List installed community skills and extensions |
 

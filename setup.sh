@@ -645,8 +645,9 @@ phase_summary() {
   echo ""
   echo "  ${BOLD}Next steps:${RESET}"
   echo "    1. Open vault in Obsidian: File > Open Vault > ${VAULT_PATH}/vault"
-  echo "    2. Start Claude Code and try: /briefing"
-  echo "    3. Customize your Chief-of-Staff.md with your priorities"
+  echo "    2. Start Claude Code and run: ${CYAN}/onboard${RESET}"
+  echo "       This asks a few questions and sets up your command center (~5 min)"
+  echo "    3. Then try: /briefing"
   if [[ "$TIER" == "tech" ]]; then
     echo "    4. Install community skills: npx skills find <query>"
     echo "       Then wire them: ./link-community-skill.sh <skill-name>"

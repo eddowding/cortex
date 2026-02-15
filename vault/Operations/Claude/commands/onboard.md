@@ -1,0 +1,1 @@
+../skills/system/onboard/SKILL.md

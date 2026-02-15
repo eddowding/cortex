@@ -76,6 +76,7 @@ When starting a new conversation:
 
 | Command | Purpose |
 |---------|---------|
+| `/onboard` | Guided setup interview (~5 min, run once) |
 | `/briefing` | Daily focus update (includes sync) |
 | `/journal` | Create/update today's journal entry |
 | `/do <task>` | Execute autonomously |
